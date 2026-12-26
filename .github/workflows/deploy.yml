@@ -1,0 +1,27 @@
+name: Pipeline CI-CD
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Recuperer le code
+        uses: actions/checkout@v4
+
+      - name: Verifier le fichier HTML
+        run: |
+          test -f index.html
+          echo "Fichier HTML trouve avec succes"
+
+      - name: Verifier la promotion
+        run: |
+          grep -q "SOLDES FLASH" index.html
+          echo "Promotion verifiee avec succes"
+
+      - name: Terminer le pipeline
+        run: echo "Pipeline CI-CD execute avec succes"
