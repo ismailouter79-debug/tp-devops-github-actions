@@ -1,9 +1,20 @@
+
 name: Pipeline CI-CD
 
 on:
   push:
     branches:
       - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -23,5 +34,23 @@ jobs:
           grep -q "SOLDES FLASH" index.html
           echo "Promotion verifiee avec succes"
 
-      - name: Terminer le pipeline
-        run: echo "Pipeline CI-CD execute avec succes"
+      - name: Preparer GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Creer l'artefact du site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - name: Deployer le site web
+        id: deployment
+        uses: actions/deploy-pages@v4
