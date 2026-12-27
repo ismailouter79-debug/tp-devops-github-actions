@@ -1,15 +1,71 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Soldes Flash - Boutique</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soldes Flash - Boutique</title>
+<style>
+  :root { --fond: #1B1F8A; --jaune: #FFD60A; --blanc: #FFFFFF; --encre: #10124A; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Arial Narrow", "Roboto Condensed", Arial, sans-serif; background: var(--fond); color: var(--blanc); line-height: 1.5; }
+  header, main, footer { max-width: 960px; margin: auto; padding: 24px; }
+  header { font-size: 1.3rem; font-weight: bold; }
+  h1 { font-size: clamp(2.6rem, 8vw, 5.5rem); line-height: 1; color: var(--jaune); margin: 32px 0 16px; }
+  .intro { font-size: 1.3rem; }
+  .compteur { display: flex; gap: 12px; margin: 32px 0; }
+  .compteur div { border: 2px solid var(--jaune); padding: 12px; min-width: 72px; text-align: center; }
+  .compteur b { display: block; font-size: 2rem; font-variant-numeric: tabular-nums; }
+  .bouton { display: inline-block; background: var(--jaune); color: var(--encre); padding: 14px 28px; font-weight: bold; text-decoration: none; }
+  .bouton:hover { background: var(--blanc); }
+  .bouton:focus-visible { outline: 3px solid var(--blanc); outline-offset: 3px; }
+  h2 { margin: 56px 0 8px; }
+  table { width: 100%; border-collapse: collapse; background: var(--blanc); color: var(--encre); }
+  th, td { padding: 14px; text-align: left; border-bottom: 1px solid #D5D7F0; }
+  td s { color: #5A5C85; }
+  td strong { font-size: 1.3rem; }
+  footer { font-size: 0.9rem; }
+</style>
 </head>
 <body>
 
-    <h1>SOLDES FLASH : -50% SUR TOUS LES PRODUITS !</h1>
+<header>Boutique</header>
 
-    <p>Profitez de notre promotion exceptionnelle.</p>
+<main>
+  <h1>SOLDES FLASH : -50% SUR TOUS LES PRODUITS !</h1>
+  <p class="intro">Profitez de notre promotion exceptionnelle.</p>
+
+  <div class="compteur" aria-label="Temps restant">
+    <div><b id="j">0</b>jours</div>
+    <div><b id="h">0</b>heures</div>
+    <div><b id="m">0</b>min</div>
+    <div><b id="s">0</b>sec</div>
+  </div>
+
+  <a class="bouton" href="#produits">Voir les prix</a>
+
+  <h2 id="produits">Nos offres</h2>
+  <table>
+    <tr><th>Produit</th><th>Ancien prix</th><th>Nouveau prix</th></tr>
+    <tr><td>Casque audio</td><td><s>400 DH</s></td><td><strong>200 DH</strong></td></tr>
+    <tr><td>Montre connectée</td><td><s>600 DH</s></td><td><strong>300 DH</strong></td></tr>
+    <tr><td>Sac à dos</td><td><s>250 DH</s></td><td><strong>125 DH</strong></td></tr>
+  </table>
+</main>
+
+<footer>Offre valable jusqu'au 31 décembre 2026.</footer>
+
+<script>
+  const fin = new Date("2026-12-31T23:59:59+01:00");
+  function majCompteur() {
+    const t = Math.max(0, Math.floor((fin - new Date()) / 1000));
+    document.getElementById("j").textContent = Math.floor(t / 86400);
+    document.getElementById("h").textContent = Math.floor(t / 3600) % 24;
+    document.getElementById("m").textContent = Math.floor(t / 60) % 60;
+    document.getElementById("s").textContent = t % 60;
+  }
+  majCompteur();
+  setInterval(majCompteur, 1000);
+</script>
 
 </body>
 </html>
